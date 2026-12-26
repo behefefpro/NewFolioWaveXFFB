@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Florent de Behefef — Formation professionnelle d'adultes, médiation numérique et ludopédagogie à Valenciennes." />
+  <title>Florent de Behefef — Votre soutien connecté</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #0b0d13;
+      --paper-2: #121622;
+      --surface: #151a28;
+      --surface-soft: rgba(255, 255, 255, 0.03);
+      --ink: #f3f5fa;
+      --ink-soft: #a9b2c7;
+      --line: rgba(169, 178, 199, 0.18);
+      --coral: #ff6b52;
+      --amber: #f0a43b;
+      --lagoon: #2cd0d8;
+      --lilac: #8b7bff;
+      --wa: #1b9e4b;
+      --fb: #1877f2;
+      --max: 1060px;
+      --radius-lg: 18px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --font-display: "Orbitron", "Space Grotesk", sans-serif;
+      --font-body: "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: clamp(0.98rem, 1.1vw, 1.05rem);
+      line-height: 1.72;
+      background:
+        radial-gradient(circle at 14% 10%, rgba(255, 107, 82, 0.14), transparent 42%),
+        radial-gradient(circle at 88% 18%, rgba(44, 208, 216, 0.12), transparent 44%),
+        radial-gradient(circle at 75% 88%, rgba(139, 123, 255, 0.1), transparent 48%),
+        linear-gradient(180deg, var(--paper) 0%, var(--paper-2) 100%);
+      min-height: 100vh;
+    }
+    img { max-width: 100%; height: auto; }
+    .wrap { width: min(var(--max), calc(100% - 2rem)); margin: 0 auto; }
+    .banner-shell { position: relative; width: 100%; background: #070609; border-bottom: 3px solid var(--coral); overflow: hidden; }
+    .banner-img { display: block; width: 100%; height: clamp(200px, 36vw, 440px); object-fit: cover; object-position: center 45%; }
+    .hero { padding: clamp(2rem, 5vw, 3.2rem) 0 clamp(1.8rem, 4vw, 2.6rem); display: grid; gap: 1.2rem; }
+    .hero-top { display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem 1rem; font-family: var(--font-display); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 700; color: var(--coral); }
+    .hero-top .tag { padding: 0.34rem 0.86rem; border-radius: 999px; background: rgba(255, 107, 82, 0.14); border: 1px solid rgba(255, 107, 82, 0.35); }
+    .hero-top .city { color: var(--lagoon); }
+    h1 { margin: 0; font-family: var(--font-display); font-size: clamp(1.48rem, 3.6vw, 2.6rem); line-height: 1.22; font-weight: 700; max-width: 26ch; }
+    .lead { margin: 0; font-size: clamp(1.06rem, 1.75vw, 1.22rem); line-height: 1.55; max-width: 58ch; font-weight: 600; }
+    .prose { display: grid; gap: 0.9rem; max-width: 68ch; color: var(--ink-soft); }
+    .prose p { margin: 0; }
+    .manifesto { margin-top: 0.35rem; padding: clamp(1.05rem, 2.5vw, 1.35rem) clamp(1.15rem, 2.5vw, 1.55rem); border-radius: 16px; background: linear-gradient(135deg, rgba(255, 107, 82, 0.12), rgba(44, 208, 216, 0.08)); border: 1px solid rgba(255, 255, 255, 0.12); border-left: 4px solid var(--amber); max-width: 66ch; }
+    .projects { padding: 1.2rem 0 clamp(2.5rem, 5vw, 3.8rem); }
+    .section-header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem 1rem; margin-bottom: 1.4rem; padding-bottom: 0.85rem; border-bottom: 1px solid var(--line); }
+    .section-header h2 { margin: 0; font-family: var(--font-display); font-size: clamp(1.18rem, 2.4vw, 1.68rem); text-transform: uppercase; }
+    .section-hint { font-size: 0.88rem; color: var(--ink-soft); }
+    .stack { display: grid; gap: 1rem; }
+    .project-item { --accent: var(--coral); border-radius: var(--radius-lg); background: var(--surface); border: 1px solid var(--line); border-left: 5px solid var(--accent); overflow: hidden; }
+    .project-item[data-accent="amber"] { --accent: var(--amber); }
+    .project-item[data-accent="lilac"] { --accent: var(--lilac); }
+    .project-item[data-accent="lagoon"] { --accent: var(--lagoon); }
+    .project-trigger { width: 100%; border: 0; background: transparent; color: inherit; text-align: left; cursor: pointer; padding: clamp(1.05rem, 2.2vw, 1.35rem) clamp(1.1rem, 2.5vw, 1.55rem); display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 0.9rem 1.15rem; font: inherit; }
+    .project-num { font-family: var(--font-display); font-size: clamp(1.05rem, 1.8vw, 1.3rem); font-weight: 800; color: var(--accent); min-width: 2.3rem; }
+    .project-titles { display: grid; gap: 0.26rem; }
+    .project-name { font-family: var(--font-display); font-size: clamp(0.94rem, 1.65vw, 1.18rem); font-weight: 700; }
+    .project-sub { font-size: 0.9rem; color: var(--ink-soft); }
+    .project-meta-right { display: flex; align-items: center; gap: 0.65rem; }
+    .pill { font-family: var(--font-display); font-size: 0.68rem; padding: 0.32rem 0.72rem; border-radius: 999px; background: rgba(255, 255, 255, 0.07); }
+    .state-label { font-family: var(--font-display); font-size: 0.68rem; text-transform: uppercase; color: var(--accent); min-width: 5.4rem; text-align: right; }
+    .project-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.34s cubic-bezier(0.22, 1, 0.36, 1); }
+    .project-item.is-open .project-panel { grid-template-rows: 1fr; }
+    .project-panel-inner { overflow: hidden; }
+    .project-content { padding: 1.25rem 1.55rem 1.65rem 4.8rem; border-top: 1px solid var(--line); background: var(--surface-soft); }
+    .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.75rem; margin-bottom: 1.1rem; }
+    .fact { padding: 0.75rem 0.95rem; border-radius: 12px; background: rgba(11, 13, 19, 0.55); border: 1px solid var(--line); font-size: 0.92rem; }
+    .fact span { display: block; font-family: var(--font-display); font-size: 0.64rem; text-transform: uppercase; color: var(--accent); margin-bottom: 0.25rem; }
+    .project-desc { margin: 0 0 1.1rem; max-width: 72ch; }
+    .tag-list { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 0 0 1.35rem; padding: 0; list-style: none; }
+    .tag-list li { font-size: 0.8rem; padding: 0.3rem 0.74rem; border-radius: 999px; background: rgba(11, 13, 19, 0.55); border: 1px solid var(--line); color: var(--ink-soft); }
+    .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; }
+    .shot { margin: 0; border-radius: var(--radius-md); overflow: hidden; background: rgba(11, 13, 19, 0.7); border: 1px solid var(--line); display: flex; flex-direction: column; cursor: zoom-in; }
+    .shot-media { width: 100%; aspect-ratio: 4 / 3; background: #090b10; overflow: hidden; }
+    .shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .shot figcaption { padding: 0.78rem 0.9rem; font-size: 0.86rem; font-weight: 600; flex: 1; }
+    .shot figcaption small { display: block; margin-top: 0.25rem; font-size: 0.74rem; font-weight: 400; color: var(--ink-soft); }
+    .dock { padding: clamp(2.2rem, 5vw, 3rem) 0 clamp(3rem, 6vw, 4.5rem); border-top: 1px solid var(--line); }
+    .dock h2 { margin: 0 0 1.35rem; font-family: var(--font-display); font-size: clamp(1.18rem, 2.2vw, 1.65rem); text-transform: uppercase; }
+    .dock-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.85rem; }
+    .action { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 1.25rem; border-radius: 16px; text-decoration: none; color: var(--ink); background: var(--surface); border: 1px solid var(--line); font-weight: 600; }
+    .action.featured { background: linear-gradient(135deg, #e5634b, #cf4f3b); color: #fffaf5; border-color: transparent; }
+    .action.whatsapp { background: linear-gradient(135deg, #1b9e4b, #147e3b); color: #fff; border-color: transparent; }
+    .action.facebook { background: linear-gradient(135deg, #1877f2, #125ec4); color: #fff; border-color: transparent; }
+    .action-meta { font-family: var(--font-display); font-size: 0.66rem; text-transform: uppercase; }
+    .footer-sign { margin-top: 2.2rem; font-family: var(--font-display); font-size: 0.78rem; color: var(--ink-soft); }
+    dialog.lightbox { width: min(94vw, 980px); max-height: 92vh; padding: 0; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); color: var(--ink); }
+    dialog.lightbox::backdrop { background: rgba(5, 7, 12, 0.8); backdrop-filter: blur(6px); }
+    .lb-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.9rem 1.2rem; border-bottom: 1px solid var(--line); font-family: var(--font-display); font-size: 0.78rem; }
+    .lb-close { border: 1px solid var(--line); background: rgba(255, 255, 255, 0.08); color: var(--ink); border-radius: var(--radius-sm); padding: 0.42rem 0.88rem; cursor: pointer; }
+    .lb-body { padding: 1rem; display: flex; justify-content: center; background: var(--paper); }
+    .lb-body img { max-width: 100%; max-height: 76vh; object-fit: contain; border-radius: var(--radius-sm); }
+    @media (max-width: 768px) {
+      .project-trigger { grid-template-columns: auto 1fr; }
+      .project-meta-right { grid-column: 1 / -1; justify-content: space-between; padding-left: 3rem; }
+      .project-content { padding: 1.1rem 1.15rem 1.35rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="banner-shell">
+    <img class="banner-img" src="assets/01-header-banner.jpg" alt="Bannière Behefef — Votre soutien connecté, formation professionnelle d'adultes, médiation numérique à Valenciennes" />
+  </div>
+
+  <main class="wrap">
+    <section class="hero" aria-label="Présentation">
+      <div class="hero-top">
+        <span class="tag">Formation professionnelle d'adultes</span>
+        <span class="city">Médiation numérique · Valenciennes</span>
+      </div>
+      <h1>Hello, moi c'est Florent de Behefef (Votre soutien connecté).</h1>
+      <p class="lead">Apprendre à lire, à écrire ou à apprivoiser un ordinateur ne devrait jamais être un parcours du combattant.</p>
+      <div class="prose">
+        <p>Formateur professionnel d'adultes diplômé, j'interviens en indépendant auprès des organismes de formation, des entreprises et des structures. En parallèle, je m'appuie sur des qualifications en numérique de base : assistance de premier niveau (technicien helpdesk), médiation numérique et reconditionnement aux normes D3E.</p>
+        <p>Des ateliers d'écriture niveau A1 jusqu'aux parcours de remobilisation, ma conviction reste la même : on apprend mieux quand on se sent en confiance et qu'on ose jouer.</p>
+      </div>
+      <div class="manifesto">Entre projets inclusifs, ludopédagogie et savoir-faire concret autour des machines, je conçois des espaces d'apprentissage bienveillants où chacun retrouve le pouvoir d'agir.</div>
+    </section>
+
+    <section class="projects" aria-label="Projets réalisés">
+      <div class="section-header">
+        <h2>Projets réalisés</h2>
+        <span class="section-hint">Cliquer sur un titre pour dérouler · Cliquer sur un visuel pour agrandir</span>
+      </div>
+
+      <div class="stack">
+        <article class="project-item is-open" data-accent="coral">
+          <button class="project-trigger" type="button" aria-expanded="true">
+            <span class="project-num">01</span>
+            <span class="project-titles">
+              <span class="project-name">Projet « Mission IA » — atelier « Atout click »</span>
+              <span class="project-sub">Service Jeunesse du Centre Socio-Culturel Georges Dehove (ACSRV), Valenciennes</span>
+            </span>
+            <span class="project-meta-right"><span class="pill">6 visuels</span><span class="state-label">Réduire</span></span>
+          </button>
+          <div class="project-panel"><div class="project-panel-inner"><div class="project-content">
+            <div class="facts">
+              <div class="fact"><span>Structure</span>Service Jeunesse · ACSRV, Valenciennes</div>
+              <div class="fact"><span>Public</span>12 jeunes (10 à 14 ans)</div>
+            </div>
+            <p class="project-desc">Dans le cadre de l’atelier « Atout click », conception et animation d’un Escape Game intitulé « Labo Numérique de Chasse-Royale » pour sensibiliser aux usages de l’IA générative.</p>
+            <div class="gallery">
+              <figure class="shot" tabindex="0" data-full="assets/escape-game-logo.jpg" data-caption="Logo créé pour l'Escape Game — Labo Numérique de Chasse-Royale">
+                <div class="shot-media"><img src="assets/escape-game-logo.jpg" alt="Logo Escape Game Labo Numérique de Chasse-Royale" loading="lazy" /></div>
+                <figcaption>Logo Escape Game<small>Labo Numérique de Chasse-Royale</small></figcaption>
+              </figure>
+              <figure class="shot" tabindex="0" data-full="assets/mission-ia-expose-30-octobre.jpg" data-caption="Exposé des jeunes ayant participé à l'atelier le 30 octobre">
+                <div class="shot-media"><img src="assets/mission-ia-expose-30-octobre.jpg" alt="Exposé des jeunes du 30 octobre" loading="lazy" /></div>
+                <figcaption>Exposé des jeunes<small>Restitution du 30 octobre</small></figcaption>
+              </figure>
+              <figure class="shot" tabindex="0" data-full="assets/mission-ia-suivi-progression.jpg" data-caption="Suivi de progression pédagogique — Mission IA">
+                <div class="shot-media"><img src="assets/mission-ia-suivi-progression.jpg" alt="Suivi de progression pédagogique Mission IA" loading="lazy" /></div>
+                <figcaption>Suivi de progression pédagogique<small>Fiche Mission IA — Atout click</small></figcaption>
+              </figure>
+              <figure class="shot" tabindex="0" data-full="assets/escape-game-attestation.jpg" data-caption="Attestation d'accréditation et d'habilitation fictive">
+                <div class="shot-media"><img src="assets/escape-game-attestation.jpg" alt="Attestation participants Escape Game" loading="lazy" /></div>
+                <figcaption>Attestation participants<small>Habilitation fictive Labo Numérique</small></figcaption>
+              </figure>
+              <figure class="shot" tabindex="0" data-full="assets/escape-game-badge.jpg" data-caption="Badge fictif d'accréditation participant">
+                <div class="shot-media"><img src="assets/escape-game-badge.jpg" alt="Badge d'accréditation participant" loading="lazy" /></div>
+                <figcaption>Badge d'accréditation<small>Badge du personnel habilité</small></figcaption>
+              </figure>
+              <figure class="shot" tabindex="0" data-full="assets/escape-game-diaporama.jpg" data-caption="Diaporama sensibilisation et maïeutique">
+                <div class="shot-media"><img src="assets/escape-game-diaporama.jpg" alt="Diaporama sensibilisation maïeutique" loading="lazy" /></div>
+                <figcaption>Diaporama maïeutique<small>Sensibilisation aux fausses informations &amp; IA</small></figcaption>
+              </figure>
+            </div>
+          </div></div></div>
+        </article>
+
+        <article class="project-item" data-accent="amber">
+          <button class="project-trigger" type="button" aria-expanded="false">
+            <span class="project-num">02</span>
+            <span class="project-titles">
+              <span class="project-name">Post’Pro Tech’ — SJT, Lille</span>
+              <span class="project-sub">Certification TP TAI (niveau 4 – RNCP) · Helpdesk, TRE et suivi neuroatypique</span>
+            </span>
+            <span class="project-meta-right"><span class="pill">5 visuels</span><span class="state-label">Déplier</span></span>
+          </button>
+          <div class="project-panel"><div class="project-panel-inner"><div class="project-content">
+            <div class="facts">
+              <div class="fact"><span>Structure</span>SJT, Lille</div>
+              <div class="fact"><span>Public</span>Demandeurs d’emploi &amp; reconversion (TP TAI)</div>
+            </div>
+            <p class="project-desc">Préparation aux épreuves de certification (Helpdesk et TRE) avec un suivi individualisé d’une apprenante neuroatypique.</p>
+            <div class="gallery">
+              <figure class="shot" tabindex="0" data-full="assets/post-pro-tech-helpdesk.jpg" data-caption="Vidéocapsule Helpdesk — Lecture du ticket">
+                <div class="shot-media"><img src="assets/post-pro-tech-helpdesk.jpg" alt="Vidéocapsule Helpdesk" loading="lazy" /></div>
+                <figcaption>Vidéocapsule Helpdesk<small>Lecture du ticket &amp; support</small></figcaption>
+              </figure>
+              <figure class="shot" tabindex="0" data-full="assets/post-pro-tech-temoignage-juliana.jpg" data-caption="Vidéocapsule témoignage Juliana">
+                <div class="shot-media"><img src="assets/post-pro-tech-temoignage-juliana.jpg" alt="Vidéocapsule témoignage Juliana" loading="lazy" /></div>
+                <figcaption>Vidéocapsule Juliana<small>Témoignage &amp; retour d'expérience</small></figcaption>
+              </figure>
+              <figure class="shot" tabindex="0" data-full="assets/post-pro-tech-fiche-juliana.jpg" data-caption="Fiche de lecture augmentée — Neuroatypique TAI">
+                <div class="shot-media"><img src="assets/post-pro-tech-fiche-juliana.jpg" alt="Fiche de lecture augmentée Juliana" loading="lazy" /></div>
+                <figcaption>Fiche de lecture augmentée<small>Interview &amp; suivi neuroatypique</small></figcaption>
+              </figure>
+              <figure class="shot" tabindex="0" data-full="assets/post-pro-tech-tre-suite.jpg" data-caption="Suite atelier TRE — Post'Pro Tech'">
+                <div class="shot-media"><img src="assets/post-pro-tech-tre-suite.jpg" alt="Suite atelier TRE" loading="lazy" /></div>
+                <figcaption>Suite atelier TRE<small>Marché caché &amp; candidatures ciblées</small></figcaption>
+              </figure>
+              <figure class="shot" tabindex="0" data-full="assets/post-pro-tech-tre.jpg" data-caption="Atelier TRE — CV motivationnel et forces">
+                <div class="shot-media"><img src="assets/post-pro-tech-tre.jpg" alt="Atelier TRE CV motivationnel" loading="lazy" /></div>
+                <figcaption>Atelier TRE — CV motivationnel<small>Valorisation des forces</small></figcaption>
+              </figure>
+            </div>
+          </div></div></div>
+        </article>
+
+        <article class="project-item" data-accent="lilac">
+          <button class="project-trigger" type="button" aria-expanded="false">
+            <span class="project-num">03</span>
+            <span class="project-titles">
+              <span class="project-name">Jeu de rôle augmenté (RPG) : « La fabrique des héros » — AFEC, Lille</span>
+              <span class="project-sub">Jeunes ASE (16–21 ans) · Engagement EVA du Département du Nord</span>
+            </span>
+            <span class="project-meta-right"><span class="pill">2 visuels</span><span class="state-label">Déplier</span></span>
+          </button>
+          <div class="project-panel"><div class="project-panel-inner"><div class="project-content">
+            <div class="facts">
+              <div class="fact"><span>Structure</span>AFEC, Lille</div>
+              <div class="fact"><span>Public</span>Jeunes ASE (16–21 ans) · Engagement EVA</div>
+            </div>
+            <p class="project-desc">Approche ludopédagogique en jeu de rôle augmenté pour la remise à niveau et l’éducation financière.</p>
+            <div class="gallery">
+              <figure class="shot" tabindex="0" data-full="assets/jdr-rpg-preparation.jpg" data-caption="Préparation du JDR augmenté — La fabrique des héros">
+                <div class="shot-media"><img src="assets/jdr-rpg-preparation.jpg" alt="Préparation JDR RPG" loading="lazy" /></div>
+                <figcaption>Préparation JDR RPG<small>Trame, personnages &amp; boss final</small></figcaption>
+              </figure>
+              <figure class="shot" tabindex="0" data-full="assets/jdr-rpg-animation.jpg" data-caption="Animation et matériel — La fabrique des héros">
+                <div class="shot-media"><img src="assets/jdr-rpg-animation.jpg" alt="Animation JDR RPG" loading="lazy" /></div>
+                <figcaption>Animation &amp; supports<small>Tableau collaboratif &amp; matériel de jeu</small></figcaption>
+              </figure>
+            </div>
+          </div></div></div>
+        </article>
+
+        <article class="project-item" data-accent="lagoon">
+          <button class="project-trigger" type="button" aria-expanded="false">
+            <span class="project-num">04</span>
+            <span class="project-titles">
+              <span class="project-name">Atelier « Atout’Age » — Espace Emploi Numérique, mairie de Petite-Forêt</span>
+              <span class="project-sub">Seniors &amp; tout public · Cybersécurité, CV, lettres et FranceConnect</span>
+            </span>
+            <span class="project-meta-right"><span class="pill">2 visuels</span><span class="state-label">Déplier</span></span>
+          </button>
+          <div class="project-panel"><div class="project-panel-inner"><div class="project-content">
+            <div class="facts">
+              <div class="fact"><span>Structure</span>Espace Emploi Numérique, Petite-Forêt</div>
+              <div class="fact"><span>Public</span>Seniors (accompagnement tout public)</div>
+            </div>
+            <p class="project-desc">Sensibilisation à la cybersécurité, hygiène numérique et appui aux démarches administratives.</p>
+            <div class="gallery">
+              <figure class="shot" tabindex="0" data-full="assets/atout-age-bancaire.jpg" data-caption="Atelier sécurisation des données bancaires — Atout'Age">
+                <div class="shot-media"><img src="assets/atout-age-bancaire.jpg" alt="Sécurisation données bancaires" loading="lazy" /></div>
+                <figcaption>Sécurisation données bancaires<small>Atelier Atout'Age</small></figcaption>
+              </figure>
+              <figure class="shot" tabindex="0" data-full="assets/atout-age-cybersecurite.jpg" data-caption="Atelier cybersécurité — Atout'Age">
+                <div class="shot-media"><img src="assets/atout-age-cybersecurite.jpg" alt="Atelier cybersécurité" loading="lazy" /></div>
+                <figcaption>Cybersécurité &amp; malwares<small>Atelier Atout'Age</small></figcaption>
+              </figure>
+            </div>
+          </div></div></div>
+        </article>
+
+        <article class="project-item" data-accent="lagoon">
+          <button class="project-trigger" type="button" aria-expanded="false">
+            <span class="project-num">05</span>
+            <span class="project-titles">
+              <span class="project-name">Accompagnement linguistique FLE / allophones — Valenciennes</span>
+              <span class="project-sub">Secours Catholique (Alpha &amp; A1) · Apprendre Ensemble 59 (A2/B1)</span>
+            </span>
+            <span class="project-meta-right"><span class="pill">1 visuel</span><span class="state-label">Déplier</span></span>
+          </button>
+          <div class="project-panel"><div class="project-panel-inner"><div class="project-content">
+            <div class="facts">
+              <div class="fact"><span>Structures</span>Secours Catholique &amp; Apprendre Ensemble 59</div>
+              <div class="fact"><span>Public</span>Personnes allophones · Alpha à B1</div>
+            </div>
+            <p class="project-desc">Accompagnement linguistique, coanimation, microlearning et ateliers TRE adaptés.</p>
+            <ul class="tag-list">
+              <li>Accompagnement de personnes allophones</li>
+              <li>Cours et coanimation</li>
+              <li>FOAD FLE asynchrone (anglophones)</li>
+              <li>Microlearning A1/A2</li>
+              <li>Ateliers TRE hebdomadaires A2/B1</li>
+              <li>Accompagnement à l'écrit (A1)</li>
+            </ul>
+            <div class="gallery">
+              <figure class="shot" tabindex="0" data-full="assets/fle-fos-b1-entretien.jpg" data-caption="Vidéocapsule — Atelier TRE FLE / FOS Niveau CECRL B1">
+                <div class="shot-media"><img src="assets/fle-fos-b1-entretien.jpg" alt="Vidéocapsule Atelier TRE FLE FOS B1" loading="lazy" /></div>
+                <figcaption>Vidéocapsule Atelier TRE FLE/FOS (B1)<small>L'entretien : derrière le CV</small></figcaption>
+              </figure>
+            </div>
+          </div></div></div>
+        </article>
+      </div>
+    </section>
+
+    <footer class="dock" aria-label="Liens et contact">
+      <h2>Liens et contact</h2>
+      <div class="dock-grid">
+        <a class="action featured" href="https://www.linkedin.com/in/florentfoucartbayard/" target="_blank" rel="noopener noreferrer"><span>voir mon cursus et mes expériences pro</span><span class="action-meta">LinkedIn</span></a>
+        <a class="action" href="https://www.youtube.com/@behefefvotresoutienconnecte" target="_blank" rel="noopener noreferrer"><span>Behefef Studio</span><span class="action-meta">YouTube</span></a>
+        <a class="action" href="https://sites.google.com/view/behefef/tarifs-cgv" target="_blank" rel="noopener noreferrer"><span>Voir mes tarifs</span><span class="action-meta">Tarifs &amp; CGV</span></a>
+        <a class="action" href="https://tr.ee/UYgkkQ5EyU" target="_blank" rel="noopener noreferrer"><span>Prise de rendez-vous</span><span class="action-meta">Calendly</span></a>
+        <a class="action" href="https://tally.so/r/8NKKBP" target="_blank" rel="noopener noreferrer"><span>Formulaire de contact</span><span class="action-meta">Tally</span></a>
+        <a class="action" href="https://linktr.ee/behefef.contact.pro" target="_blank" rel="noopener noreferrer"><span>Repartir sur Linktree</span><span class="action-meta">Linktree</span></a>
+        <a class="action whatsapp" href="https://wa.me/33762853165?s=t" target="_blank" rel="noopener noreferrer"><span>contactez moi sur whatsapp</span><span class="action-meta">WhatsApp</span></a>
+        <a class="action facebook" href="https://www.facebook.com/profile.php?id=61596363627991#" target="_blank" rel="noopener noreferrer"><span>Suivre sur Facebook</span><span class="action-meta">Facebook</span></a>
+      </div>
+      <p class="footer-sign">Florent de Behefef — Votre soutien connecté.</p>
+    </footer>
+  </main>
+
+  <dialog class="lightbox" id="lightbox" aria-labelledby="lb-caption">
+    <div class="lb-head">
+      <span id="lb-caption"></span>
+      <button class="lb-close" id="lb-close" type="button">Fermer</button>
+    </div>
+    <div class="lb-body"><img id="lb-img" src="" alt="" /></div>
+  </dialog>
+
+  <script>
+    document.querySelectorAll(".project-trigger").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const item = btn.closest(".project-item");
+        const isOpen = item.classList.toggle("is-open");
+        btn.setAttribute("aria-expanded", String(isOpen));
+        const label = btn.querySelector(".state-label");
+        if (label) label.textContent = isOpen ? "Réduire" : "Déplier";
+      });
+    });
+
+    const dialog = document.getElementById("lightbox");
+    const lbImg = document.getElementById("lb-img");
+    const lbCaption = document.getElementById("lb-caption");
+    const lbClose = document.getElementById("lb-close");
+    let lastTrigger = null;
+
+    function openShot(shot) {
+      lastTrigger = shot;
+      lbImg.src = shot.dataset.full || "";
+      lbImg.alt = shot.dataset.caption || "";
+      lbCaption.textContent = shot.dataset.caption || "";
+      if (typeof dialog.showModal === "function") dialog.showModal();
+    }
+
+    document.querySelectorAll(".shot").forEach((shot) => {
+      shot.addEventListener("click", () => openShot(shot));
+      shot.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openShot(shot); }
+      });
+    });
+
+    lbClose.addEventListener("click", () => dialog.close());
+    dialog.addEventListener("close", () => { lbImg.src = ""; if (lastTrigger) lastTrigger.focus(); });
+    dialog.addEventListener("click", (e) => { if (e.target === dialog) dialog.close(); });
+  </script>
+</body>
+</html>
